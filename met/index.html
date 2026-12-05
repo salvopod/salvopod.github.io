@@ -27,6 +27,39 @@ h2{font-size:clamp(1.85rem,4.15vw,3.75rem);letter-spacing:-.038em;font-weight:80
 .hero-map{display:grid;gap:.7rem;border-left:2px solid #acc8ff;padding-left:1rem}.hero-map a{display:grid;grid-template-columns:1.55rem 1fr;align-items:center;gap:.75rem;padding:.63rem .75rem;border:1px solid #9ab9ff;background:#1646ad;border-radius:.32rem;color:#fff;text-decoration:none;font-weight:700}.hero-map a:hover{background:#2858b9}.hero-map svg{width:1.42rem;height:1.42rem;fill:none;stroke:#d9e8ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.soft{background:#edf3ff}.role strong{color:#0033a1}.muted{color:#455e80}.field .example{background:#173f92}.sim-head{background:#0033a1}.sim button.primary-key{background:#0033a1;border-color:#0033a1}
 @media(max-width:740px){.hero{grid-template-columns:1fr;gap:1.6rem}h1{font-size:clamp(2.54rem,9.5vw,4.2rem)}}
 .hero .applicant-name{margin:.85rem 0 0;color:#fff}
+
+/* A short opening sequence, then motion only where it helps people see what changed. */
+.hero .applicant-name::after{content:"";display:block;width:2.8rem;height:2px;background:#b6d3ff;margin-top:.9rem}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes met-arrive{from{opacity:.15;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes met-slide-in{from{opacity:.15;transform:translateX(12px)}to{opacity:1;transform:none}}
+  @keyframes met-line{from{transform:scaleX(.1);opacity:.25}to{transform:scaleX(1);opacity:1}}
+  @keyframes met-feedback{from{background-color:#e5efff}to{background-color:transparent}}
+  .hero .role-tag:first-child{animation:met-arrive .35s ease-out both}
+  .hero h1{animation:met-arrive .56s cubic-bezier(.2,.7,.3,1) .07s both}
+  .hero .applicant-name{animation:met-arrive .38s ease-out .16s both}
+  .hero .applicant-name::after{transform-origin:left;animation:met-line .48s ease-out .18s both}
+  .hero .lede,.hero .primary{animation:met-arrive .42s ease-out .2s both}
+  .hero-map a{animation:met-slide-in .48s ease-out both;transition:background-color .2s,border-color .2s,box-shadow .2s}
+  .hero-map a:nth-child(1){animation-delay:.13s}
+  .hero-map a:nth-child(2){animation-delay:.21s}
+  .hero-map a:nth-child(3){animation-delay:.29s}
+  .hero-map a:hover,.hero-map a:focus-visible{box-shadow:inset 3px 0 #d9e8ff}
+  .meters span{transition:background-color .24s}
+  #lab-evidence>*,#chat-feedback>*{animation:met-feedback .55s ease-out both}
+  #lab-actions>button,#chat-actions>button,.chat-log>.bubble{animation:met-arrive .24s ease-out both}
+}
+
+#chat-step{position:relative;isolation:isolate}
+.completion-burst{position:absolute;inset:0;pointer-events:none}
+.completion-burst i{position:absolute;top:50%;left:50%;width:5px;height:8px;background:var(--paper);border-radius:1px;opacity:0;animation:met-confetti .68s cubic-bezier(.22,.6,.4,1) var(--delay) both}
+@keyframes met-confetti{
+  0%{transform:translate(-50%,-50%) scale(.35);opacity:0}
+  18%{opacity:1}
+  65%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.75);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.completion-burst{display:none}}
 </style>
 </head>
 <body>
@@ -124,7 +157,26 @@ function chatOptions(options,focus=true){chatActions.replaceChildren(...options.
 function begin(focus=false){chatLog.replaceChildren();chatFeedback.hidden=true;chatStep.textContent='1 of 2';bubble('Jamie','I’m fine. Just a long shift.');chatOptions([['You should take a break.',advice],['What was the hardest part of the shift?',listen]],focus);}
 function advice(){chatStep.textContent='2 of 2';bubble('Jamie','Maybe. It’s not really about being tired.');chatOptions([['What would help right now?',()=>end('I’d like to talk it through first.','You reopened the conversation','Listening helped Jamie say what support they wanted.')],['A break will help. Let’s leave it there.',()=>end('Okay. I’ll sort it.','You missed what Jamie was trying to say','A break might help, but the issue is still unclear. Ask an open question before choosing a solution.')]]);}
 function listen(){chatStep.textContent='2 of 2';bubble('Jamie','One interaction is still playing on my mind. I’m not sure who to talk to.');chatOptions([['Let’s agree who you can talk to. Can I check in tomorrow?',()=>end('That would help. Thanks for checking in.','You agreed a clear next step','You gave Jamie a say in the support and set a time to follow up.')],['Let me know if you need anything.',()=>end('Thanks. I’ll think about it.','The next step is still unclear','The offer is kind, but leaves Jamie to restart the conversation. A specific check-in makes follow-through easier.')]]);}
-function end(reply,title,feedback){chatStep.textContent='Complete';bubble('Jamie',reply);panel(chatFeedback,title,feedback);chatFeedback.hidden=false;chatActions.replaceChildren(btn('Play the conversation again',()=>begin(true)));chatActions.firstChild.focus();}
+
+function celebrateCompletion(){
+ if(!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ const burst=node('span',null,'completion-burst');
+ burst.setAttribute('aria-hidden','true');
+ const colors=['#c5dcff','#ffffff','#a2cfef','#eadbaa'];
+ for(let i=0;i<10;i++){
+   const piece=node('i');
+   const angle=(i/10)*Math.PI*2, radius=20+(i%3)*8;
+   piece.style.setProperty('--dx',Math.round(Math.cos(angle)*radius)+'px');
+   piece.style.setProperty('--dy',Math.round(Math.sin(angle)*radius*.68)+'px');
+   piece.style.setProperty('--turn',(i%2===0?1:-1)*(85+i*17)+'deg');
+   piece.style.setProperty('--delay',(i%4)*24+'ms');
+   piece.style.setProperty('--paper',colors[i%colors.length]);
+   burst.append(piece);
+ }
+ chatStep.append(burst);
+ window.setTimeout(()=>burst.remove(),850);
+}
+function end(reply,title,feedback){chatStep.textContent='Complete';celebrateCompletion();bubble('Jamie',reply);panel(chatFeedback,title,feedback);chatFeedback.hidden=false;chatActions.replaceChildren(btn('Play the conversation again',()=>begin(true)));chatActions.firstChild.focus();}
 begin();chatGame.hidden=false;
 </script>
 </body>
