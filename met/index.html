@@ -50,14 +50,17 @@ h2{font-size:clamp(1.85rem,4.15vw,3.75rem);letter-spacing:-.038em;font-weight:80
   #lab-actions>button,#chat-actions>button,.chat-log>.bubble{animation:met-arrive .24s ease-out both}
 }
 
-#chat-step{position:relative;isolation:isolate}
-.completion-burst{position:absolute;inset:0;pointer-events:none}
-.completion-burst i{position:absolute;top:50%;left:50%;width:5px;height:8px;background:var(--paper);border-radius:1px;opacity:0;animation:met-confetti .68s cubic-bezier(.22,.6,.4,1) var(--delay) both}
+
+#chat-sim{position:relative;isolation:isolate}
+#chat-step.is-complete{display:inline-flex;align-items:center;gap:.55rem;padding:.22rem .8rem .22rem .25rem;background:#fff;color:#0033a1;border:2px solid #b6d3ff;border-radius:2rem;font-size:1rem;font-weight:800;letter-spacing:.01em}
+#chat-step.is-complete::before{content:"";width:1.65rem;height:1.65rem;flex:0 0 1.65rem;background:#0033a1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 5 5 9-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.12rem no-repeat;border-radius:50%}
+.completion-burst{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.completion-burst i{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:var(--h);background:var(--paper);border:1px solid rgb(0 31 85/.28);border-radius:var(--r);opacity:0;animation:met-confetti 1.35s cubic-bezier(.18,.6,.35,1) var(--delay) both}
 @keyframes met-confetti{
-  0%{transform:translate(-50%,-50%) scale(.35);opacity:0}
-  18%{opacity:1}
-  65%{opacity:1}
-  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.75);opacity:0}
+  0%{transform:translateY(-20px) rotate(0) scale(.35);opacity:0}
+  14%{opacity:1}
+  73%{opacity:.97}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.85);opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.completion-burst{display:none}}
 </style>
@@ -154,29 +157,25 @@ labGame.hidden=false;
 const chatGame=document.querySelector('#chat-sim'), chatLog=document.querySelector('#chat-log'), chatActions=document.querySelector('#chat-actions'), chatFeedback=document.querySelector('#chat-feedback'), chatStep=document.querySelector('#chat-step');
 function bubble(who,line){const q=node('p',null,who==='You'?'bubble mine':'bubble');q.append(node('strong',who),document.createTextNode(line));chatLog.append(q);chatLog.scrollTop=chatLog.scrollHeight;}
 function chatOptions(options,focus=true){chatActions.replaceChildren(...options.map(([label,f])=>btn(label,()=>{bubble('You',label);f()},'primary-key')));if(focus)chatActions.firstChild.focus();}
-function begin(focus=false){chatLog.replaceChildren();chatFeedback.hidden=true;chatStep.textContent='1 of 2';bubble('Jamie','I’m fine. Just a long shift.');chatOptions([['You should take a break.',advice],['What was the hardest part of the shift?',listen]],focus);}
+function begin(focus=false){chatLog.replaceChildren();chatFeedback.hidden=true;chatStep.textContent='1 of 2';chatStep.classList.remove('is-complete');chatGame.querySelector('.completion-burst')?.remove();bubble('Jamie','I’m fine. Just a long shift.');chatOptions([['You should take a break.',advice],['What was the hardest part of the shift?',listen]],focus);}
 function advice(){chatStep.textContent='2 of 2';bubble('Jamie','Maybe. It’s not really about being tired.');chatOptions([['What would help right now?',()=>end('I’d like to talk it through first.','You reopened the conversation','Listening helped Jamie say what support they wanted.')],['A break will help. Let’s leave it there.',()=>end('Okay. I’ll sort it.','You missed what Jamie was trying to say','A break might help, but the issue is still unclear. Ask an open question before choosing a solution.')]]);}
 function listen(){chatStep.textContent='2 of 2';bubble('Jamie','One interaction is still playing on my mind. I’m not sure who to talk to.');chatOptions([['Let’s agree who you can talk to. Can I check in tomorrow?',()=>end('That would help. Thanks for checking in.','You agreed a clear next step','You gave Jamie a say in the support and set a time to follow up.')],['Let me know if you need anything.',()=>end('Thanks. I’ll think about it.','The next step is still unclear','The offer is kind, but leaves Jamie to restart the conversation. A specific check-in makes follow-through easier.')]]);}
 
 function celebrateCompletion(){
  if(!window.matchMedia('(prefers-reduced-motion: no-preference)').matches)return;
+ chatGame.querySelector('.completion-burst')?.remove();
  const burst=node('span',null,'completion-burst');
  burst.setAttribute('aria-hidden','true');
- const colors=['#c5dcff','#ffffff','#a2cfef','#eadbaa'];
- for(let i=0;i<10;i++){
-   const piece=node('i');
-   const angle=(i/10)*Math.PI*2, radius=20+(i%3)*8;
-   piece.style.setProperty('--dx',Math.round(Math.cos(angle)*radius)+'px');
-   piece.style.setProperty('--dy',Math.round(Math.sin(angle)*radius*.68)+'px');
-   piece.style.setProperty('--turn',(i%2===0?1:-1)*(85+i*17)+'deg');
-   piece.style.setProperty('--delay',(i%4)*24+'ms');
-   piece.style.setProperty('--paper',colors[i%colors.length]);
+ const colors=['#0033a1','#006a9c','#38a6db','#f3bb39','#a77ad6','#f5f8ff'];
+ for(let i=0;i<54;i++){
+   const piece=node('i'), col=i%9, row=Math.floor(i/9);
+   piece.style.cssText=`--x:${4+col*11.2+((i*53)%9-4)*.55}%;--y:${5+row*16.6+((i*37)%11-5)*.7}%;--w:${6+i%4}px;--h:${8+i%6}px;--r:${i%5===0?'50%':'1px'};--dx:${((i*37)%65)-32}px;--dy:${24+(i*41)%58}px;--turn:${(i%2===0?1:-1)*(170+i*13)}deg;--delay:${(i*31)%260}ms;--paper:${colors[(i*5+row)%colors.length]}`;
    burst.append(piece);
  }
- chatStep.append(burst);
- window.setTimeout(()=>burst.remove(),850);
+ chatGame.append(burst);
+ window.setTimeout(()=>burst.remove(),1670);
 }
-function end(reply,title,feedback){chatStep.textContent='Complete';celebrateCompletion();bubble('Jamie',reply);panel(chatFeedback,title,feedback);chatFeedback.hidden=false;chatActions.replaceChildren(btn('Play the conversation again',()=>begin(true)));chatActions.firstChild.focus();}
+function end(reply,title,feedback){chatStep.textContent='Complete';chatStep.classList.add('is-complete');celebrateCompletion();bubble('Jamie',reply);panel(chatFeedback,title,feedback);chatFeedback.hidden=false;chatActions.replaceChildren(btn('Play the conversation again',()=>begin(true)));chatActions.firstChild.focus();}
 begin();chatGame.hidden=false;
 </script>
 </body>
