@@ -38,6 +38,40 @@
 .fd-release{padding:24px;background:var(--mint);border-radius:14px}
 .fd-release p:last-child{margin-bottom:0}
 @media(max-width:720px){.fd-split{grid-template-columns:1fr}.fd-demo-stage{min-height:155px}}
+
+.fd-cover .fd-split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+.fd-cover h1{font-size:clamp(47px,7.5vw,96px)}
+.fd-studio{background:#fffaf1;border:1px solid #c6d8d1;border-radius:20px;min-width:0;overflow:hidden}
+.fd-studio h2{font-size:clamp(30px,4vw,46px);margin-bottom:6px}
+.fd-studio-head,.fd-controls,.fd-tools{padding:16px 20px}
+.fd-studio p{font-size:.82rem;margin:0;color:#405e67}
+.fd-stage{margin:0 12px;min-height:244px;border-radius:13px;position:relative;display:grid;place-items:center;padding:12px;background:radial-gradient(ellipse at 20% 100%,#eabc9f,transparent 55%),radial-gradient(ellipse at 90% 5%,#65adb5,transparent 65%),#1a3844;overflow:hidden}
+.fd-dock{position:relative;display:grid;isolation:isolate;border-radius:14px;padding:8px;gap:5px;max-width:100%;overflow:hidden;border:1px solid #fff7;box-shadow:0 8px 25px #0a192b68}
+.fd-dock[data-position="horizontal"][data-layout="line"]{grid-template-columns:repeat(6,minmax(23px,42px))}
+.fd-dock[data-position="horizontal"][data-layout="stack"]{grid-template-columns:repeat(3,minmax(23px,42px))}
+.fd-dock[data-position="vertical"][data-layout="line"]{grid-template-rows:repeat(6,30px);grid-auto-flow:column;grid-auto-columns:32px}
+.fd-dock[data-position="vertical"][data-layout="stack"]{grid-template-rows:repeat(3,34px);grid-auto-flow:column;grid-auto-columns:37px}
+.fd-dock[data-finish="frost"]{background:#e2f6f3bb}.fd-dock[data-finish="ink"]{background:#122c37f5}.fd-dock[data-finish="peach"]{background:#8a4038ea}
+.fd-tile{position:relative;z-index:1;min-width:0;min-height:24px;aspect-ratio:1;display:grid;place-items:center;border-radius:7px;background:#f4dcc5;font-size:18px;line-height:1;color:#17283b}
+.fd-tile:nth-of-type(3n){background:#d4ebf3}.fd-tile:nth-of-type(3n+1){background:#dae8ab}
+.fd-dock[hidden],.fd-reveal[hidden]{display:none}
+.fd-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fd-controls label{display:grid;gap:4px;font-size:.76rem;font-weight:800;min-width:0}
+.fd-studio select,.fd-studio button{font:inherit;font-size:.83rem;min-height:38px;border:1px solid #a9bdb6;border-radius:8px;padding:6px 8px;color:#17313a;background:#fffaf1}
+.fd-studio button{cursor:pointer;font-weight:750}
+.fd-studio :is(button,select):focus-visible{outline:2px solid #225a77;outline-offset:2px}
+.fd-studio select{width:100%}.fd-tools{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #dfebe5}
+.fd-tools p{width:100%;min-height:1.4em;color:#294a54}
+.fd-particle{position:absolute;z-index:0;pointer-events:none;top:-12%;left:var(--left);opacity:.8;background:var(--confetti);width:6px;height:6px;border-radius:1px;animation:fd-fall var(--duration) var(--delay) linear infinite}
+.fd-dock[data-motion="snow"] .fd-particle{background:#fff;border-radius:50%;width:5px;height:5px}
+.fd-dock[data-motion="cloud"] .fd-particle{top:var(--left);left:-22%;background:#fff7;width:34%;height:20%;border-radius:100%;filter:blur(3px);animation:fd-drift var(--duration) var(--delay) linear infinite}
+.fd-dock[data-motion="ghost"] .fd-particle{background:none;width:auto;height:auto;font-size:14px;color:white;animation:fd-ghost var(--duration) var(--delay) linear infinite}
+@keyframes fd-fall{from{top:-15%;transform:rotate(0deg)}to{top:115%;transform:translateX(10px) rotate(220deg)}}
+@keyframes fd-drift{to{left:110%}}
+@keyframes fd-ghost{0%{top:110%;transform:translateX(0)}50%{transform:translateX(12px)}100%{top:-28%;transform:translateX(-6px)}}
+@media(prefers-reduced-motion:reduce){.fd-particle{animation:none;display:none}}
+@media(max-width:760px){.fd-cover .fd-split{grid-template-columns:1fr}.fd-studio-head,.fd-controls,.fd-tools{padding-inline:13px}}
+
 </style>
 </head>
 <body>
@@ -49,22 +83,35 @@
 <div>
 <p class="fd-eyebrow">Experiment 012 · macOS development</p>
 <h1>Building FloatDock</h1>
-<p class="fd-deck">What happens when the shortcuts I use every day get a dock of their own?</p>
+<p class="fd-deck">I didn’t need another AI-written email. I needed a Mac desktop that felt less cluttered.</p>
 <p class="fd-by">Salvo Baglieri</p>
 </div>
-<fieldset class="fd-demo">
-<legend>Try the layout idea</legend>
-<p>Same shortcuts, two ways to fit them.</p>
-<label><input id="fd-line" type="radio" name="fd-layout" checked> Line</label>
-<label><input id="fd-stack" type="radio" name="fd-layout"> Stack</label>
-<div class="fd-demo-stage" aria-hidden="true"><div class="fd-tray"><span>◫</span><span>↗</span><span>✦</span><span>▤</span></div></div>
-<p class="fd-caption">A web illustration of the layout, not the macOS app.</p>
-</fieldset>
+
+<section class="fd-studio" aria-labelledby="fd-studio-title">
+<div class="fd-studio-head"><h2 id="fd-studio-title">Design a dock</h2><p>Pick a workspace, add sample shortcuts and try hiding it. This is a web preview, not the Mac app.</p></div>
+<div class="fd-stage">
+<div class="fd-dock" id="fd-dock" data-position="horizontal" data-layout="line" data-finish="frost" data-motion="none" role="list" aria-label="Dock preview"></div>
+<button type="button" class="fd-reveal" id="fd-reveal" hidden>Reveal dock</button>
+</div>
+<div class="fd-controls">
+<label>Workspace<select id="fd-workspace"><option value="focus">Focus</option><option value="design">Design</option><option value="personal">Personal</option></select></label>
+<label>Orientation<select id="fd-position"><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label>
+<label>Layout<select id="fd-layout"><option value="line">Line</option><option value="stack">Stack</option></select></label>
+<label>Background<select id="fd-finish"><option value="frost">Frost</option><option value="ink">Midnight</option><option value="peach">Terracotta</option></select></label>
+<label>Animation<select id="fd-motion"><option value="none">None</option><option value="confetti">Confetti</option><option value="snow">Falling snow</option><option value="cloud">Moving clouds</option><option value="ghost">Drifting ghosts</option></select></label>
+<label>Icon style<select id="fd-icons"><option value="emoji">Colour</option><option value="glyph">Symbols</option></select></label>
+</div>
+<div class="fd-tools" aria-label="Preview tools">
+<button type="button" data-add="folder">+ Folder</button><button type="button" data-add="app">+ App</button><button type="button" data-add="shortcut">+ Shortcut</button><button type="button" id="fd-remove">Remove last</button><button type="button" id="fd-hide" aria-expanded="true" aria-controls="fd-dock">Hide dock</button><button type="button" id="fd-reset">Reset</button>
+<p id="fd-status" role="status"></p></div>
+<noscript><p>Enable JavaScript to use the web preview.</p></noscript>
+</section>
 </div>
 </header>
 <div class="fd-body">
 <section aria-labelledby="question"><h2 id="question">Why I built it</h2>
-<p>I wanted a small dock I could shape around how I work. The idea was simple: put a handful of shortcuts where I can reach them, give myself control over how they look, and save that setup locally. Building it with Codex let me try those choices in a Mac app instead of stopping at a mock-up.</p></section>
+<p>Too many apps end up in my Mac Dock. The apps, folders and shortcuts I need to design something aren’t the same ones I need for a quiet morning of writing. But they all end up in the same row, competing for attention. And when I’m not using them, I’d rather they disappear.</p>
+<p>I wanted a dock for each kind of work: easy to design, quick to reveal, and out of the way the rest of the time. I used Codex to turn that into a working Mac prototype instead of trying to find another way to organise the same crowded row.</p></section>
 <section aria-labelledby="test"><h2 id="test">What I tried</h2>
 <ul class="fd-tests">
 <li><strong>A hidden icon shouldn’t leave a gap.</strong> The tab had space reserved for its icon even when I didn’t add one. That made a compact dock feel unfinished. The change was to collapse that space without losing the handle for opening the dock.</li>
@@ -73,13 +120,73 @@
 <li><strong>Motion should be optional.</strong> I started with one moving background idea, confetti, so I could judge whether movement added character or made the shortcuts harder to read. The Mac prototype went further with drifting wallpaper and playful animations that react to shortcuts. I kept those as optional backgrounds rather than making them part of the dock’s everyday behaviour.</li>
 </ul></section>
 <section aria-labelledby="lesson"><h2 id="lesson">What I learned</h2>
+<p>I’d mostly seen AI used to rewrite emails or rush out presentations that still needed fixing. FloatDock changed what I thought it was good for. The useful part was being able to take a small frustration I run into every day, build something for it, and keep changing it until it felt right for me.</p>
 <p>“The icons should never overlap” turned out to be a better development brief than “make the shuffle look nicer.” It gave me something I could actually check. The same was true of that little gap: hiding a feature should remove its footprint, not just make it invisible.</p>
 <p>The next test is a clean install on another Mac. A build working on my own machine doesn’t tell me whether someone else can download it, open it, and get back to their shortcuts after a restart.</p></section>
 <section class="fd-release" id="release" aria-labelledby="release-title"><h2 id="release-title">Mac download</h2>
-<p>The current prototype targets Apple silicon Macs running macOS 13 or later. There’s no public download yet. The next step is to prepare a signed, notarised Mac app for GitHub Releases and test it on a Mac that hasn’t run FloatDock before.</p></section>
+<p>This is a learning project I want to share with my community, not an App Store product. The current prototype targets Apple silicon Macs running macOS 13 or later. There’s no public download yet. The plan is to share a free, signed and notarised ZIP on GitHub Releases, then test the install on a Mac that hasn’t run FloatDock before.</p></section>
 </div>
 </article>
 </main>
 <footer><p>Learning in Public · Salvo Baglieri</p><a href="./#experiments">Back to experiments</a></footer>
+
+<script>
+(() => {
+  const get = id => document.getElementById('fd-'+id);
+  const dock = get('dock'), status = get('status'), hide = get('hide'), reveal = get('reveal');
+  const templates = {
+    focus:[['app','Notes','📝','N'],['folder','Current project','📁','▣'],['shortcut','Start focus timer','⏱️','↗']],
+    design:[['app','Design app','🎨','✦'],['folder','Assets','🗂️','▣'],['shortcut','Open moodboard','🖼️','↗']],
+    personal:[['folder','Personal files','📁','▣'],['app','Music','🎵','♪'],['shortcut','Plan the week','📅','↗']]
+  };
+  const examples = {folder:['folder','Sample folder','📁','▣'],app:['app','Sample app','🧩','◆'],shortcut:['shortcut','Sample shortcut','⚡','↗']};
+  const ids = ['position','layout','finish','motion','icons'];
+  const states = {};
+  const fresh = k => ({items:[...templates[k]],position:'horizontal',layout:'line',finish:'frost',motion:'none',icons:'emoji',hidden:false});
+  let current = 'focus';
+  for (const k of Object.keys(templates)) states[k]=fresh(k);
+  const render = (message='') => {
+    const s=states[current];
+    for (const k of ids) get(k).value = s[k];
+    for (const k of ids.slice(0,4)) dock.dataset[k]=s[k];
+    const items=s.items.map(([kind,name,emoji,glyph])=>{
+      const tile=document.createElement('span');
+      tile.className='fd-tile';tile.setAttribute('role','listitem');tile.setAttribute('aria-label',name+' ('+kind+')');tile.title=name;tile.textContent=s.icons==='emoji'?emoji:glyph;
+      return tile;
+    });
+    if(s.motion!=='none'){
+      const amount=s.motion==='ghost'?4:s.motion==='cloud'?6:12;
+      for(let n=0;n<amount;n++){
+        const p=document.createElement('span');
+        p.className='fd-particle';p.setAttribute('aria-hidden','true');
+        p.style.setProperty('--left',(7+n*17%91)+'%');
+        p.style.setProperty('--duration',(2.1+(n%5)*.62+(s.motion==='cloud'?3:0))+'s');
+        p.style.setProperty('--delay',(-n*.49)+'s');
+        p.style.setProperty('--confetti',['#ffb363','#f75f89','#8fdffa','#cdf39c'][n%4]);
+        if(s.motion==='ghost')p.textContent='👻';
+        items.push(p);
+      }
+    }
+    dock.replaceChildren(...items);
+    dock.hidden=s.hidden;reveal.hidden=!s.hidden;
+    hide.textContent=s.hidden?'Show dock':'Hide dock';
+    hide.setAttribute('aria-expanded',String(!s.hidden));
+    get('remove').disabled=!s.items.length;
+    status.textContent=message||s.items.length+' of 6 sample items · '+(s.hidden?'Dock hidden':'Dock visible');
+  };
+  get('workspace').addEventListener('change',e=>{current=e.target.value;render();});
+  for(const k of ids) get(k).addEventListener('change',e=>{states[current][k]=e.target.value;render();});
+  for(const btn of document.querySelectorAll('[data-add]'))btn.addEventListener('click',()=>{
+    const s=states[current],kind=btn.dataset.add;
+    if(s.items.length===6){render('This preview fits six items. Remove one to add another.');return;}
+    s.items.push(examples[kind]);s.hidden=false;render('Added a '+kind+' · '+s.items.length+' of 6');
+  });
+  get('remove').addEventListener('click',()=>{states[current].items.pop();render();});
+  hide.addEventListener('click',()=>{states[current].hidden=!states[current].hidden;render();});
+  reveal.addEventListener('click',()=>{states[current].hidden=false;render();hide.focus();});
+  get('reset').addEventListener('click',()=>{states[current]=fresh(current);render('Workspace reset.');});
+  render();
+})();
+</script>
 </body>
 </html>
