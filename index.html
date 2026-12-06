@@ -16,6 +16,20 @@
   <link rel="stylesheet" href="styles.css?v=8">
 
   <style>
+    .lip-intro{min-height:0;padding-bottom:clamp(36px,6vw,78px)}
+    .lip-intro .hero-layout{margin:clamp(38px,6vw,84px) auto 0;grid-template-columns:minmax(0,1fr) minmax(200px,330px);gap:clamp(26px,6vw,86px)}
+    .lip-intro h1{font-size:clamp(42px,6.6vw,96px);max-width:11ch}
+    .lip-intro .eyebrow{color:#983a51;margin-bottom:15px}
+    .lip-intro .standfirst{margin:23px 0 13px;max-width:53ch;font-size:clamp(18px,2.1vw,25px)}
+    .lip-intro-note{max-width:55ch;color:#405e67;font-size:clamp(16px,1.4vw,18px);line-height:1.58;margin:0}
+    .lip-intro .hero-mark{margin:0;width:100%}
+    .lip-intro .profile-frame{width:69%;border-width:6px}
+    .lip-intro-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:23px}
+    .lip-intro-primary{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 15px;background:#17313a;color:white;border-radius:7px;text-decoration:none;font-weight:760;font-size:15px}
+    .lip-intro-primary:hover{background:#284952}
+    .lip-intro-primary:focus-visible{outline:2px solid #17313a;outline-offset:4px}
+    @media(max-width:760px){.lip-intro .hero-layout{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}.lip-intro .hero-mark{width:min(176px,58vw);justify-self:start}.lip-intro .profile-frame{width:74%}}
+    @media(max-width:390px){.lip-intro .nav{gap:9px}.lip-intro .nav-links{gap:13px}}
     .lip-recent{background:#17313a;color:#fff;border-bottom:1px solid #45626b;padding:17px clamp(24px,5vw,84px)}
     .lip-recent-inner{max-width:1320px;margin-inline:auto;display:grid;grid-template-columns:minmax(120px,.5fr) minmax(0,2.5fr);gap:20px;align-items:center}
     .lip-recent h2{color:#ffbaa8;font:850 .72rem/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em}
@@ -41,18 +55,7 @@
   </style>
 </head>
 <body>
-  <section class="lip-recent" aria-labelledby="lip-recent-title">
-    <div class="lip-recent-inner">
-      <h2 id="lip-recent-title">Recent releases</h2>
-      <ul>
-        <li><a href="/floatdock.html"><small>012 · macOS app <span class="lip-release-badge">New release</span></small><strong>Building Float a Duck</strong></a></li>
-        <li><a href="/atlas-standards/"><small>011 · Learning design</small><strong>Standards without blocking creativity</strong></a></li>
-        <li><a href="/career-quest/"><small>010 · Playable story</small><strong>A CV you can play</strong></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <header class="hero" id="top">
+  <header class="hero lip-intro" id="top">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#top">Salvo Baglieri</a>
       <div class="nav-links">
@@ -64,21 +67,36 @@
     <div class="hero-layout">
       <div class="hero-copy">
         <p class="eyebrow">Learning in public</p>
-        <h1>I explore ideas by making them real.</h1>
-        <p class="standfirst">A growing collection of practical experiments in learning, artificial intelligence, design, and new ways of working.</p>
-        <a class="text-link" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
+        <h1>Hi, I’m Salvo Baglieri.</h1>
+        <p class="standfirst">I lead learning design and development. I started Learning in Public to share what happens when I take a real problem and build something to see if it helps.</p>
+        <p class="lip-intro-note">You’ll find playable learning experiments, small apps and practical ways to use AI. I share what I tried, what didn’t work, and what I’d do differently next time.</p>
+        <div class="lip-intro-actions">
+          <a class="lip-intro-primary" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#about">More about me <span aria-hidden="true">↘</span></a>
+        </div>
       </div>
-      <div class="hero-mark">
+      <figure class="hero-mark">
         <span class="orbit orbit-one"></span>
         <span class="orbit orbit-two"></span>
         <span class="profile-frame">
-          <img src="assets/salvo-baglieri.jpg" alt="Salvo Baglieri" width="460" height="460">
+          <img src="assets/salvo-baglieri.jpg" alt="Portrait of Salvo Baglieri" width="460" height="460" fetchpriority="high">
         </span>
-      </div>
+      </figure>
     </div>
   </header>
 
   <main>
+  <section class="lip-recent" aria-labelledby="lip-recent-title">
+    <div class="lip-recent-inner">
+      <h2 id="lip-recent-title">Recent releases</h2>
+      <ul>
+        <li><a href="/floatdock.html"><small>012 · macOS app <span class="lip-release-badge">New release</span></small><strong>Building Float a Duck</strong></a></li>
+        <li><a href="/atlas-standards/"><small>011 · Learning design</small><strong>Standards without blocking creativity</strong></a></li>
+        <li><a href="/career-quest/"><small>010 · Playable story</small><strong>A CV you can play</strong></a></li>
+      </ul>
+    </div>
+  </section>
+
     <section class="experiments" id="experiments">
       <div class="section-heading">
         <div>
