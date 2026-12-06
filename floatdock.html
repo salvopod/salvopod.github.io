@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building FloatDock | Learning in Public</title>
+<meta name="description" content="Salvo Baglieri’s development notes on FloatDock: testing layouts, icon spacing, and optional motion in a macOS shortcut dock.">
+<link rel="canonical" href="https://salvopod.github.io/floatdock.html">
+<link rel="stylesheet" href="./styles.css?v=8">
+<style>
+.fd-wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+.fd-header{padding:22px 0;border-bottom:1px solid var(--line)}
+.fd-header nav{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.fd-header nav a{font-size:.86rem;font-weight:700}
+.fd-cover{background:var(--cream);padding:clamp(48px,8vw,106px) 0;border-bottom:1px solid var(--line)}
+.fd-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.fd-cover h1{font-size:clamp(48px,8vw,104px)}
+.fd-eyebrow{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:#8b3d4e;margin:0 0 16px}
+.fd-deck{color:#405e67;font-size:clamp(18px,2.2vw,25px);line-height:1.45;margin:22px 0}
+.fd-by{font-size:.88rem;font-weight:700}
+.fd-demo{margin:0;border:0;min-width:0;padding:24px;background:#dceee9;border-radius:20px}
+.fd-demo legend{float:left;width:100%;padding:0;font-weight:800;margin-bottom:12px}
+.fd-demo p{clear:both;margin-top:0;font-size:.88rem;line-height:1.5}
+.fd-demo label{font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:8px 10px 8px 0;cursor:pointer}
+.fd-demo input{accent-color:#17313a}
+.fd-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:270px;margin:16px auto;background:#17313a;padding:10px;border-radius:16px}
+.fd-tray span{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:#ffd6bf;color:#17313a;font-weight:800;line-height:1;font-size:clamp(13px,3vw,23px)}
+.fd-tray span:nth-child(2){background:#c7e2fd}.fd-tray span:nth-child(3){background:#ffbdcd}.fd-tray span:nth-child(4){background:#dae8a9}
+.fd-demo:has(#fd-stack:checked) .fd-tray{grid-template-columns:repeat(2,1fr);max-width:146px}
+.fd-demo-stage{display:grid;place-items:center;min-height:170px}
+.fd-caption{color:#405e67;margin:0}
+.fd-body{width:min(720px,calc(100% - 40px));margin:0 auto;padding:clamp(36px,6vw,64px) 0}
+.fd-body section+section{margin-top:46px}
+.fd-body h2{font-size:clamp(33px,5vw,53px);line-height:1.05}
+.fd-tests{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.fd-tests li{padding:17px 0;border-bottom:1px solid var(--line)}
+.fd-tests strong{display:block}
+.fd-release{padding:24px;background:var(--mint);border-radius:14px}
+.fd-release p:last-child{margin-bottom:0}
+@media(max-width:720px){.fd-split{grid-template-columns:1fr}.fd-demo-stage{min-height:155px}}
+</style>
+</head>
+<body>
+<header class="fd-header"><nav class="fd-wrap" aria-label="Article navigation"><a href="./">← Learning in Public</a><a href="#release">Download status</a></nav></header>
+<main>
+<article>
+<header class="fd-cover">
+<div class="fd-wrap fd-split">
+<div>
+<p class="fd-eyebrow">Experiment 012 · macOS development</p>
+<h1>Building FloatDock</h1>
+<p class="fd-deck">What happens when the shortcuts I use every day get a dock of their own?</p>
+<p class="fd-by">Salvo Baglieri</p>
+</div>
+<fieldset class="fd-demo">
+<legend>Try the layout idea</legend>
+<p>Same shortcuts, two ways to fit them.</p>
+<label><input id="fd-line" type="radio" name="fd-layout" checked> Line</label>
+<label><input id="fd-stack" type="radio" name="fd-layout"> Stack</label>
+<div class="fd-demo-stage" aria-hidden="true"><div class="fd-tray"><span>◫</span><span>↗</span><span>✦</span><span>▤</span></div></div>
+<p class="fd-caption">A web illustration of the layout, not the macOS app.</p>
+</fieldset>
+</div>
+</header>
+<div class="fd-body">
+<section aria-labelledby="question"><h2 id="question">Why I built it</h2>
+<p>I wanted a small dock I could shape around how I work. The idea was simple: put a handful of shortcuts where I can reach them, give myself control over how they look, and save that setup locally. Building it with Codex let me try those choices in a Mac app instead of stopping at a mock-up.</p></section>
+<section aria-labelledby="test"><h2 id="test">What I tried</h2>
+<ul class="fd-tests">
+<li><strong>A hidden icon shouldn’t leave a gap.</strong> The tab had space reserved for its icon even when I didn’t add one. That made a compact dock feel unfinished. The change was to collapse that space without losing the handle for opening the dock.</li>
+<li><strong>A line isn’t always the best fit.</strong> I explored a line for scanning shortcuts quickly and a two-lane stack for a shorter stretch of screen. They’re two layouts for the same shortcuts, not two separate docks to maintain.</li>
+<li><strong>Shuffling should never hide one icon behind another.</strong> The layout prototype puts spacing ahead of randomness. A standalone check covered 9,240 combinations of size, orientation, position and shuffle seed. That tested the layout logic, not an installed Mac build.</li>
+<li><strong>Motion should be optional.</strong> I started with one moving background idea, confetti, so I could judge whether movement added character or made the shortcuts harder to read. The Mac prototype went further with drifting wallpaper and playful animations that react to shortcuts. I kept those as optional backgrounds rather than making them part of the dock’s everyday behaviour.</li>
+</ul></section>
+<section aria-labelledby="lesson"><h2 id="lesson">What I learned</h2>
+<p>“The icons should never overlap” turned out to be a better development brief than “make the shuffle look nicer.” It gave me something I could actually check. The same was true of that little gap: hiding a feature should remove its footprint, not just make it invisible.</p>
+<p>The next test is a clean install on another Mac. A build working on my own machine doesn’t tell me whether someone else can download it, open it, and get back to their shortcuts after a restart.</p></section>
+<section class="fd-release" id="release" aria-labelledby="release-title"><h2 id="release-title">Mac download</h2>
+<p>The current prototype targets Apple silicon Macs running macOS 13 or later. There’s no public download yet. The next step is to prepare a signed, notarised Mac app for GitHub Releases and test it on a Mac that hasn’t run FloatDock before.</p></section>
+</div>
+</article>
+</main>
+<footer><p>Learning in Public · Salvo Baglieri</p><a href="./#experiments">Back to experiments</a></footer>
+</body>
+</html>
