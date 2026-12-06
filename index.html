@@ -14,15 +14,40 @@
   <meta property="og:image" content="https://salvopod.github.io/assets/salvo-baglieri.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="styles.css?v=8">
+
+  <style>
+    .lip-recent{background:#17313a;color:#fff;border-bottom:1px solid #45626b;padding:17px clamp(24px,5vw,84px)}
+    .lip-recent-inner{max-width:1320px;margin-inline:auto;display:grid;grid-template-columns:minmax(120px,.5fr) minmax(0,2.5fr);gap:20px;align-items:center}
+    .lip-recent h2{color:#ffbaa8;font:850 .72rem/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+    .lip-recent ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .lip-recent a{display:block;min-height:100%;border-left:1px solid #59737a;text-decoration:none;padding:4px 12px;border-radius:0 5px 5px 0}
+    .lip-recent a:hover{background:#22434c}
+    .lip-recent a strong{display:block;font:500 clamp(15px,1.6vw,19px)/1.24 Georgia,serif}
+    .lip-recent a small{display:block;font-size:.67rem;font-weight:750;color:#c4dfd9;margin-bottom:3px}
+    .lip-filter{margin:26px 0 18px;padding:19px clamp(13px,2vw,24px) 13px;background:#e6f1ed;border:1px solid #c4d8d0;border-radius:12px;color:#17313a}
+    .lip-filter-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,2fr) auto;gap:10px 16px;align-items:end}
+    .lip-filter label{display:grid;gap:5px;font-size:.81rem;font-weight:800;line-height:1.4}
+    .lip-filter :is(input,select,button),.lip-more{min-height:44px;border:1px solid #8ba7a0;border-radius:7px;background:#fffaf1;color:#17313a;padding:8px 11px;font:650 .87rem/1.25 Inter,system-ui,sans-serif}
+    .lip-filter :is(input,select){width:100%;min-width:0;font-weight:500}
+    .lip-filter :is(button,select),.lip-more{cursor:pointer}
+    .lip-filter :is(button,select,input):focus-visible,.lip-more:focus-visible,.lip-recent a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .lip-filter p{margin:9px 0 0;font-size:.77rem;color:#365660}
+    .lip-more-wrap{display:flex;justify-content:center;margin:24px 0 0}
+    .project-card[hidden],.lip-filter[hidden],.lip-filter button[hidden],.lip-more-wrap[hidden]{display:none!important}
+    @media(max-width:720px){.lip-recent-inner{grid-template-columns:1fr;gap:9px}.lip-recent ul{grid-template-columns:1fr;gap:0}.lip-recent a{display:grid;grid-template-columns:minmax(85px,.8fr) 2fr;align-items:center;gap:9px;padding:7px 8px;border-left:none;border-top:1px solid #506a72;border-radius:0}.lip-recent a small{margin:0}.lip-filter-controls{grid-template-columns:1fr}.lip-filter-controls button{justify-self:start}}
+  </style>
 </head>
 <body>
-  <aside class="recent-published" aria-label="Recently published">
-    <span>Recently published</span>
-    <a href="/floatdock.html">
-      <strong>Experiment 012 · Building Float a Duck</strong>
-      <em>Read the experiment →</em>
-    </a>
-  </aside>
+  <section class="lip-recent" aria-labelledby="lip-recent-title">
+    <div class="lip-recent-inner">
+      <h2 id="lip-recent-title">Recent releases</h2>
+      <ul>
+        <li><a href="/floatdock.html"><small>012 · macOS app</small><strong>Building Float a Duck</strong></a></li>
+        <li><a href="/atlas-standards/"><small>011 · Learning design</small><strong>Standards without blocking creativity</strong></a></li>
+        <li><a href="/career-quest/"><small>010 · Playable story</small><strong>A CV you can play</strong></a></li>
+      </ul>
+    </div>
+  </section>
 
   <header class="hero" id="top">
     <nav class="nav" aria-label="Main navigation">
@@ -60,8 +85,27 @@
         <p>Each project starts with a question. I document what I tried, what worked, and what I learned.</p>
       </div>
 
-      <div class="project-grid">
-        <a class="project-card remotion" href="https://salvopod.github.io/remotion-research/">
+      <div class="lip-filter" id="lip-filter" hidden>
+        <div class="lip-filter-controls">
+          <label for="lip-category">Category
+            <select id="lip-category">
+              <option value="">All categories</option>
+              <option value="learning">Learning design</option>
+              <option value="ai">AI workflows</option>
+              <option value="simulations">Simulations &amp; games</option>
+              <option value="video">Video &amp; animation</option>
+              <option value="apps">Apps &amp; web tools</option>
+            </select>
+          </label>
+          <label for="lip-query">Search experiments
+            <input id="lip-query" type="search" placeholder="Try coaching, video or macOS" autocomplete="off">
+          </label>
+          <button id="lip-clear" type="button" hidden>Clear filters</button>
+        </div>
+        <p id="lip-results" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="project-grid" id="lip-library">
+        <a class="project-card remotion" href="https://salvopod.github.io/remotion-research/" data-release="1" data-categories="video ai">
           <div class="project-visual" aria-hidden="true">
             <div class="chart">
               <span style="--height: 42%"></span>
@@ -80,7 +124,7 @@
           </div>
         </a>
 
-        <a class="project-card coach" href="https://salvopod.github.io/practice-coach/">
+        <a class="project-card coach" href="https://salvopod.github.io/practice-coach/" data-release="2" data-categories="learning ai">
           <div class="project-visual" aria-hidden="true">
             <div class="conversation">
               <span>What would you like to practise?</span>
@@ -96,7 +140,7 @@
           </div>
         </a>
 
-        <a class="project-card prompt" href="https://salvopod.github.io/ai-webpage-prompt/">
+        <a class="project-card prompt" href="https://salvopod.github.io/ai-webpage-prompt/" data-release="3" data-categories="apps ai">
           <div class="project-visual" aria-hidden="true">
             <div class="prompt-demo">
               <span>Prompt</span>
@@ -112,7 +156,7 @@
           </div>
         </a>
 
-        <a class="project-card editing" href="https://salvopod.github.io/conversational-video-editing/">
+        <a class="project-card editing" href="https://salvopod.github.io/conversational-video-editing/" data-release="4" data-categories="video ai">
           <div class="project-visual" aria-hidden="true">
             <img src="assets/conversational-video-editing.svg" alt="" width="1200" height="675">
           </div>
@@ -124,7 +168,7 @@
           </div>
         </a>
 
-        <a class="project-card maya" href="https://salvopod.github.io/interactive-maya/">
+        <a class="project-card maya" href="https://salvopod.github.io/interactive-maya/" data-release="5" data-categories="learning ai">
           <div class="project-visual" aria-hidden="true">
             <div class="maya-preview">
               <span>Click me for an idea</span>
@@ -139,7 +183,7 @@
           </div>
         </a>
 
-        <a class="project-card card-deck-project" href="https://salvopod.github.io/learning-card-deck/">
+        <a class="project-card card-deck-project" href="https://salvopod.github.io/learning-card-deck/" data-release="6" data-categories="learning">
           <div class="project-visual" aria-hidden="true">
             <div class="deck-preview">
               <span></span><span></span><span></span><span></span>
@@ -155,7 +199,7 @@
           </div>
         </a>
 
-        <a class="project-card ares-project" href="https://salvopod.github.io/ares-leadership-simulation/">
+        <a class="project-card ares-project" href="https://salvopod.github.io/ares-leadership-simulation/" data-release="7" data-categories="simulations ai learning">
           <div class="project-visual">
             <img src="ares-leadership-simulation/assets/command-room.png" alt="The command room inside the ARES leadership simulation" width="1536" height="1024">
           </div>
@@ -167,7 +211,7 @@
           </div>
         </a>
 
-        <a class="project-card sana-game-project" href="https://salvopod.github.io/learning-experiments/sana-game-learning/">
+        <a class="project-card sana-game-project" href="https://salvopod.github.io/learning-experiments/sana-game-learning/" data-release="8" data-categories="simulations learning">
           <div class="project-visual">
             <img src="assets/sana-platform-game.png" alt="A Sana platform game with a character, platforms, coins and enemies" width="1800" height="1083">
           </div>
@@ -179,7 +223,7 @@
           </div>
         </a>
 
-        <a class="project-card simulator-project" href="https://salvopod.github.io/learning-experiments/learning-adoption-simulator/">
+        <a class="project-card simulator-project" href="https://salvopod.github.io/learning-experiments/learning-adoption-simulator/" data-release="9" data-categories="simulations ai learning">
           <div class="project-visual">
             <img src="assets/learning-adoption-simulator.png" alt="An anonymised Learning Lab prototype comparing two possible learning launch plans" width="1500" height="980">
           </div>
@@ -191,7 +235,7 @@
           </div>
         </a>
 
-        <a class="project-card career-quest-project" href="https://salvopod.github.io/career-quest/">
+        <a class="project-card career-quest-project" href="https://salvopod.github.io/career-quest/" data-release="10" data-categories="simulations">
           <div class="project-visual" aria-hidden="true">
             <div class="quest-preview">
               <span class="quest-sun"></span>
@@ -212,7 +256,7 @@
           </div>
         </a>
 
-        <a class="project-card atlas-project" href="https://salvopod.github.io/atlas-standards/">
+        <a class="project-card atlas-project" href="https://salvopod.github.io/atlas-standards/" data-release="11" data-categories="learning">
           <div class="project-visual">
             <img src="assets/atlas-standards/02-atlas-collection.png" alt="An illustrated atlas containing several maps and routes" width="1672" height="941">
           </div>
@@ -223,7 +267,7 @@
             <span class="open-link">Open the atlas <b aria-hidden="true">↗</b></span>
           </div>
         </a>
-        <a class="project-card" href="/floatdock.html">
+        <a class="project-card" href="/floatdock.html" data-release="12" data-categories="apps">
           <div class="project-visual" aria-hidden="true" style="background:#dceee9;display:grid;place-items:center">
             <div style="width:39%;max-width:138px;line-height:0;filter:drop-shadow(0 10px 20px #17313a3d)"><svg class="fd-card-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="100%" height="auto" style="display:block;height:auto" viewBox="0 0 512 512">
 <defs><linearGradient id="fd-card-mark-duck-water" x2="0" y2="1"><stop stop-color="#216d72"/><stop offset="1" stop-color="#153b49"/></linearGradient><linearGradient id="fd-card-mark-duck-gold" x2="0" y2="1"><stop stop-color="#ffe794"/><stop offset="1" stop-color="#ffc55f"/></linearGradient></defs>
@@ -245,6 +289,7 @@
           </div>
         </a>
       </div>
+      <div class="lip-more-wrap" hidden><button id="lip-more" class="lip-more" type="button" aria-controls="lip-library">Show more experiments</button></div>
     </section>
 
     <section class="about" id="about">
@@ -271,5 +316,47 @@
     <p>Learning in public, one experiment at a time.</p>
     <a href="#top">Back to the top</a>
   </footer>
+
+<script>
+(() => {
+  const grid=document.querySelector('.project-grid');
+  const cards=[...grid.querySelectorAll(':scope > .project-card')];
+  const labels={learning:'learning design',ai:'ai workflows',simulations:'simulations games',video:'video animation',apps:'apps web tools'};
+  const form=document.getElementById('lip-filter');
+  const category=document.getElementById('lip-category');
+  const query=document.getElementById('lip-query');
+  const clear=document.getElementById('lip-clear');
+  const result=document.getElementById('lip-results');
+  const more=document.getElementById('lip-more');
+  const wrap=more.parentElement;
+  const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const data=cards.map(card=>({card,tags:card.dataset.categories.split(' '),n:Number(card.dataset.release)})).sort((a,b)=>b.n-a.n);
+  for(const d of data){d.search=normal(d.card.textContent+' '+d.tags.map(t=>labels[t]).join(' '));grid.appendChild(d.card);}
+  const limit=6;
+  let visible=limit;
+  function update(){
+    let count=0;
+    const terms=normal(query.value).split(' ').filter(Boolean);
+    for(const d of data){
+      const match=(!category.value||d.tags.includes(category.value))&&terms.every(t=>d.search.includes(t));
+      if(match)count++;
+      d.card.hidden=!match||count>visible;
+    }
+    result.textContent=count===0?'No matching experiments. Try another search or clear the filters.':count>visible?'Showing '+visible+' of '+count+' experiments':count+(count===1?' experiment':' experiments');
+    clear.hidden=!category.value&&!query.value;
+    wrap.hidden=count<=visible;
+    if(count>visible)more.textContent='Show '+Math.min(limit,count-visible)+' more experiments';
+  }
+  const reset=()=>{visible=limit;update();};
+  category.addEventListener('change',reset);query.addEventListener('input',reset);
+  clear.addEventListener('click',()=>{category.value='';query.value='';reset();category.focus();});
+  more.addEventListener('click',()=>{
+    const previous=new Set(data.filter(d=>!d.card.hidden).map(d=>d.card));
+    visible+=limit;update();
+    data.find(d=>!d.card.hidden&&!previous.has(d.card))?.card.focus();
+  });
+  form.hidden=false; update();
+})();
+</script>
 </body>
 </html>
