@@ -23,6 +23,9 @@
     .lip-recent a{display:block;min-height:100%;border-left:1px solid #59737a;text-decoration:none;padding:4px 12px;border-radius:0 5px 5px 0}
     .lip-recent a:hover{background:#22434c}
     .lip-recent a strong{display:block;font:500 clamp(15px,1.6vw,19px)/1.24 Georgia,serif}
+    .lip-release-badge{display:inline-block;background:#ffcfad;color:#582a22;border-radius:999px;padding:3px 7px;font:850 .62rem/1.15 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+    .lip-recent a small .lip-release-badge{margin:3px 0 3px 4px}
+    .project-meta .lip-release-badge{color:#582a22}
     .lip-recent a small{display:block;font-size:.67rem;font-weight:750;color:#c4dfd9;margin-bottom:3px}
     .lip-filter{margin:26px 0 18px;padding:19px clamp(13px,2vw,24px) 13px;background:#e6f1ed;border:1px solid #c4d8d0;border-radius:12px;color:#17313a}
     .lip-filter-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,2fr) auto;gap:10px 16px;align-items:end}
@@ -42,7 +45,7 @@
     <div class="lip-recent-inner">
       <h2 id="lip-recent-title">Recent releases</h2>
       <ul>
-        <li><a href="/floatdock.html"><small>012 · macOS app</small><strong>Building Float a Duck</strong></a></li>
+        <li><a href="/floatdock.html"><small>012 · macOS app <span class="lip-release-badge">New release</span></small><strong>Building Float a Duck</strong></a></li>
         <li><a href="/atlas-standards/"><small>011 · Learning design</small><strong>Standards without blocking creativity</strong></a></li>
         <li><a href="/career-quest/"><small>010 · Playable story</small><strong>A CV you can play</strong></a></li>
       </ul>
@@ -282,7 +285,7 @@
 </svg></div>
           </div>
           <div class="project-copy">
-            <div class="project-meta"><span>Experiment 012</span><span>macOS development</span></div>
+            <div class="project-meta"><span>Experiment 012</span><span class="lip-release-badge">New release</span></div>
             <h3>Building Float a Duck</h3>
             <p>What I learned from testing layouts, spacing and optional motion in a Mac shortcut dock.</p>
             <span class="open-link">Read the experiment <b aria-hidden="true">↗</b></span>
